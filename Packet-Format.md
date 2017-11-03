@@ -12,6 +12,6 @@ data_type: 1 byte
 device_id: 2 bytes  
 lux_value: 4 bytes (float)  
 seq_num: 4 bytes  
-checksum: ? bytes
+checksum: 4 bytes
 
 The same values are sent via Bluetooth but the low-level packet format is handled by the Bluetooth firmware.
