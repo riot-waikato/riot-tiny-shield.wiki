@@ -1,0 +1,1 @@
+The Nordic Semiconductor BLE SDK: https://github.com/NordicSemiconductor/ble-sdk-arduino
