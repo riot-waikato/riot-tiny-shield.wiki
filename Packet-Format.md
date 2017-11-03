@@ -8,7 +8,7 @@ Message format for a light measurement packet:
 
 <data_type> <device_id> <lux_value> <seq_num> <checksum> <\NL>"
 
-data_type: 1 byte  
+data_type: 2 byte  
 device_id: 2 bytes  
 lux_value: 4 bytes (float)  
 seq_num: 4 bytes  
