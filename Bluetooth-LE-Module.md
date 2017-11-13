@@ -8,7 +8,7 @@ The module has been discontinued and the newer versions can be changed programma
 
 # Settings
 
-The RIOT project base UUID is 74b1-xxxx-6134-4da9-abe8-bc9e3833e943. The 'xxxx' portion will be different for each characteristic.
+The RIOT project base UUID is 74b1-xxxx-6134-4da9-abe8-bc9e3833e943. The 'xxxx' portion will be different for each characteristic. The UUID was randomly generated but should be the same throughout the project.
 
 0000: Ambient Light Sensor Service Profile  
 0001: Sequence Number  
