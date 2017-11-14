@@ -1,8 +1,9 @@
 ## Problems uploading a program
 
 ### Message says "avrdude: stk500_getsync() attempt 1 of 10: not in sync: resp=0x66"
-1. Select Project > Properties from the menus.
 
-2. Select Arduino from the list at the left-hand side of the Properties window.
-
-3. Make sure that Upload Protocol is AVRISP mkII.
+This is the most common problem that occurs when uploading a program. It can be caused by many things so the steps that might fix it are listed in order of complexity:
+1. Switch TinyShield off and on again.
+1. Unplug USB programmer and plug it in again, preferably trying a new USB port.
+1. Check that upload protocol is compatible (AVRISP mk II or Arduino as ISP should work).
+1. Restart Eclipse or Arduino Studio.
