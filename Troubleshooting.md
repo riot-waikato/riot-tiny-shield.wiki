@@ -11,7 +11,7 @@ This is the most common problem that occurs when uploading a program. It can be 
 If you are able to upload a basic example via Arduino Studio but are having trouble doing so in Eclipse, in Arduino Studio select File -> Preferences and select "Show verbose output during: " for both compilation and upload. The correct settings and command line arguments for the board will be displayed. This can be compared with the avrdude command which is run from within Eclipse.
 
 ### An Example avrdude command
-avrdude -C<avrdude-conf-file> -v -patmega328p -carduino -P<usb-port> -b57600 -D -Uflash:w:/tmp/arduino_build_87629/Blink.ino.hex:i
+    avrdude -C<avrdude-conf-file> -v -patmega328p -carduino -P<usb-port> -b57600 -D -Uflash:w:/tmp/arduino_build_87629/Blink.ino.hex:i
 
 The actual command will be a lot longer because the avrdude executable and configuration files will be the full paths.
 
