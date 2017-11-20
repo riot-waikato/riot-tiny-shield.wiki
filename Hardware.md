@@ -6,6 +6,8 @@ We are using TinyShield products. Product numbers are included so if the links s
 
 * ASD2113-R: https://tinycircuits.com/collections/discontinued/products/bluetooth-low-energy-nordic-tinyshield
 
+* ASD2009-R-T: [PROTO BOARD](https://tinycircuits.com/collections/proto-boards/products/proto-board-tinyshield)
+
     This product has been discontinued but we do not have new hardware yet.
 
 * ASD2101-R: https://tinycircuits.com/collections/communication/products/usb-tinyshield
