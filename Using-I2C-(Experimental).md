@@ -5,6 +5,10 @@ Reasons for investigating:
 * If "official" messages between the devices are sent over I2C, the Serial can be used for debugging.
 * According to [this article](https://learn.sparkfun.com/tutorials/i2c) it can work between devices with different voltage levels.
 
+## Resources
+
+[Sparkfun I2C Tutorial](https://learn.sparkfun.com/tutorials/i2c)
+
 ## Pins
 ### Arduino TinyShield
 Pin A4 - SDA (data) 
@@ -13,6 +17,12 @@ Pin A5 - SCL (clock)
 
 ### ESP8266 Thing
 SDA and SCL pins are clearly marked on the board.
+
+## External Circuitry
+
+Clock and data lines should have a pull-up resistor equipped.
+
+Fortunately, [the ESP Thing already includes this](https://learn.sparkfun.com/tutorials/esp8266-thing-hookup-guide/hardware-overview) (look for I2C PU), but the Arduino does not. Therefore, if another module is attached to the Arduino instead, extra resistors may be required.
 
 # Results of Some Experimentation
 
