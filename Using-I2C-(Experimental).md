@@ -24,6 +24,8 @@ Clock and data lines should have a pull-up resistor equipped.
 
 Fortunately, [the ESP Thing already includes this](https://learn.sparkfun.com/tutorials/esp8266-thing-hookup-guide/hardware-overview) (look for I2C PU), but the Arduino does not. Therefore, if another module is attached to the Arduino instead, extra resistors may be required.
 
+Another consequence of this is that the logic-high level will be the 3.3V that the Thing uses, rather than the 5V that the Arduino uses. This SHOULD be high enough to register as HIGH on the Arduino but actual testing will be required.
+
 # Results of Some Experimentation
 
 The basic Arduino libraries are inadequate because if data is requested from the ESP8266 it blocks until it is received. At the hardware level, there is an interrupt that could be caught while the program continues but the Arduino library blocks instead -- which is unacceptable for this project.
