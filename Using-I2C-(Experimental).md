@@ -40,7 +40,7 @@ Use an alternative non-blocking Wire library for the Arduino.
 
 ## Messages are not being received by the ESP from the Arduino correctly.
 
-Example Scenario: Test string "hello " is being requested from the Arduino. However, the message received by the ESP is not what is expected. (In case above, message was the bytes [52, 255, 255, 255, 255, 255].)
+**Example Scenario:** Test string "hello " is being requested from the Arduino. However, the message received by the ESP is not what is expected. (In case above, message was the bytes [52, 255, 255, 255, 255, 255].)
 
 ### Solution
 
