@@ -35,3 +35,13 @@ The NodeMCU library may only support running in the Master role. Perhaps it coul
 ## Other Options
 
 Use an alternative non-blocking Wire library for the Arduino.
+
+# Troubleshooting
+
+## Messages are not being received by the ESP from the Arduino correctly.
+
+Example Scenario: Test string "hello " is being requested from the Arduino. However, the message received by the ESP is not what is expected. (In case above, message was the bytes [52, 255, 255, 255, 255, 255].)
+
+### Solution
+
+Change the clock stretch limit so that the ESP is more patient with the Arduino. [Reference](https://forum.arduino.cc/index.php?topic=336543.0)
