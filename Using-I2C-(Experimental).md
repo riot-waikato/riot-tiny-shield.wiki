@@ -44,4 +44,8 @@ Example Scenario: Test string "hello " is being requested from the Arduino. Howe
 
 ### Solution
 
-Change the clock stretch limit so that the ESP is more patient with the Arduino. [Reference](https://forum.arduino.cc/index.php?topic=336543.0)
+Change the clock stretch limit so that the ESP is more patient with the Arduino.
+
+In the example above the following line solved the problem:
+    Wire.setClockStretchLimit(40000);
+[Reference](https://forum.arduino.cc/index.php?topic=336543.0)
