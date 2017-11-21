@@ -7,7 +7,7 @@ Reasons for investigating:
 
 ## Pins
 ### Arduino TinyShield
-Pin A4 - SDA (data)
+Pin A4 - SDA (data) 
 Pin A5 - SCL (clock)
 
 ### ESP8266 Thing
