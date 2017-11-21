@@ -12,3 +12,7 @@ Pin A5 - SCL (clock)
 
 ### ESP8266 Thing
 SDA and SCL pins are clearly marked on the board.
+
+# Results of Some Experimentation
+
+The basic Arduino libraries are inadequate because if data is requested from the ESP8266 it blocks until it is received. At the hardware level, there is an interrupt that could be caught while the program continues but the Arduino library blocks instead -- which is unacceptable for this project.
