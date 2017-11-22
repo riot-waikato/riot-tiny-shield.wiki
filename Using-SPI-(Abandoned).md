@@ -1,4 +1,4 @@
-Using SPI to communicate between the Arduino and the ESP8266 is being evaluated.
+Using SPI to communicate between the Arduino and the ESP8266 was evaluated but I2C was chosen instead.
 
 ## Summary
 
