@@ -11,12 +11,22 @@ NACKs include a reason field.
 The ESP8266 will also check that the packet was received without error. If the checksum is incorrect it will send a NACK and the Arduino will try to resend.
 
 
-## Protocol (Under Investigation)
+## Protocol (In Development)
 
-Using a Master-Slave interface (either SPI or I2C), although this could be adapted for the UART.
+Using the I2C protocol, the ESP8266 acts as Master and the Arduino acts as Slave.
 
-The ESP8266 acts as Master in the interaction and only requests data when it is connected to Wifi. The Arduino detects when the ESP is silent and sends via Bluetooth if this is happening.
+In intervals of one second, only if the ESP has reason to believe that it can transmit measurement data, a request is sent to the Arduino. This prevents transmission from the Arduino when the ESP is not connected to a Wifi AP, which would drain the battery unnecessarily.
 
-Pros:
-* The Arduino is not sending data wastefully when the ESP is not connected to a Wifi AP.
-* Using either SPI or I2C would be more accurate than UART (because of clock signal).
+### Details
+
+The ESP checks that it has wireless connectivity above a given threshold to a RIOT AP. If this is true, a request for fresh data is sent to the Arduino.
+
+INITIAL DATA REQUEST: The response packet contains light measurement data, device number, sequence number, and a checksum.
+
+DATA ACKNOWLEDGEMENT: The ESP validates the checksum and either sends a message that the data was received, or another request for data.
+
+DATA FORWARDING STATUS: The ESP then attempts to forward the data to the Wifi AP. A status message is sent to the Arduino indicating success or failure. If successful, the data can be safely discarded. If unsuccessful, the data should be sent via Bluetooth if possible.
+
+Remaining Questions: Measuring a second may be slightly different on Arduino and ESP. How can the Arduino determine that the request is not coming?
+* The ESP could send a message when it is disconnected from Wifi -- but this should never be relied upon as the ESP may have run out of battery, etc.
+* 
