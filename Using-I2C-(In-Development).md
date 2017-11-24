@@ -32,6 +32,12 @@ The basic Arduino libraries are inadequate because if data is requested from the
 
 The NodeMCU library may only support running in the Master role. Perhaps it could request data every second when it is able to send via Wifi but not having the option does limit design choices.
 
+I managed to get accurate transmission from the Arduino to the ESP when programming using the Arduino IDE and ESP Arduino libraries. However, the NodeMCU firmware doesn't really give enough control over the I2C protocol to implement the protocol. The Arduino I2C library doesn't seem to work alongside the NodeMCU library very well and unfortunately, there is very little description of what is happening under the hood of the NodeMCU I2C library so I do not know whether it is sending the correct signals to the Arduino to request data. A very detailed description of how the Arduino I2C library is [here](https://playground.arduino.cc/Main/WireLibraryDetailedReference).
+
+I2C would seem like a very good option for communication between the boards accurately BUT neither of the libraries provides the control that I would like over the protocol. This control *is* possible but just not implemented in either Arduino or NodeMCU.
+
+There are alternatives for the Arduino platform but NodeMCU is a problem, and given the continual frustrating issues I have with the ESP, it is tempting to rewrite that code in C to save on memory and to see if I can stop the watchdog timer resets.
+
 ## Other Options
 
 Use an alternative non-blocking Wire library for the Arduino.
