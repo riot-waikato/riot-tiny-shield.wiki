@@ -26,6 +26,16 @@ Fortunately, [the ESP Thing already includes this](https://learn.sparkfun.com/tu
 
 Another consequence of this is that the logic-high level will be the 3.3V that the Thing uses, rather than the 5V that the Arduino uses. This SHOULD be high enough to register as HIGH on the Arduino but actual testing will be required.
 
+# Clock Stretching / Baud Rate
+
+The Arduino cannot respond as quickly as some devices expect. The ESP8266 requires some clock stretching settings to be changed before it can communicate. The Raspberry Pi Zero does not support clock stretching in its kernel currently, but can have its baud rate lowered to a rate that will allow communication.
+
+## Raspberry Pi Zero
+
+Enter the following option into /boot/config.txt:
+
+    dtparam=i2c1_baudrate=32000
+
 # Results of Some Experimentation
 
 The basic Arduino libraries are inadequate because if data is requested from the ESP8266 it blocks until it is received. At the hardware level, there is an interrupt that could be caught while the program continues but the Arduino library blocks instead -- which is unacceptable for this project.
